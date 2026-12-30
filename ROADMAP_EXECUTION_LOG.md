@@ -46,8 +46,23 @@
 | `2026-12-29T20:38:25Z` | `python3 -m json.tool manifest.json >/dev/null && echo "manifest.json valid JSON"` | `0` | `manifest.json valid JSON` |
 | `2026-12-29T20:38:25Z` | `grep -q 'manifest.json' index.html && ls -lh keithpod-waveshare_amoled206-factory.bin` | `0` | `index.html` references `manifest.json`; binary size `1.4M` (`1372640` bytes) |
 
+## Wave 3 — Watch Firmware Alignment Check (`Daddymean/Alterego` Wave 3)
+
+- **Binary Status:** `keithpod-waveshare_amoled206-factory.bin` was **not** modified or replaced; existing WebSerial flasher artifact remains verified and intact.
+- **Alterego Wave 3 Commits (`roadmap/cross-project-dec29`):**
+  - `42de26ea1c271b88910461368bcdae9572224b2c` + `d3a8e2ca547c3b146db739cd492576081ff9cb39` — Sylkron encrypted Gadgetbridge BLE + AMOLED dim-clock power FSM
+  - `1bcb3212c6c8893ef6939f2538bc1324ddd3f0ee` — beecord 2.06 audio/Opus (`esphome/micro-opus`, Apache-2.0) + encrypted BuzzLink + Linux virtual sim
+  - `9aab802770d1429add7d26d3d2c9c735c8364401` — Kconfig-gated `live_peer` WebRTC/Opus (`CONFIG_COMPANION_WEBRTC_LIVE_PEER=n`)
+  - `2f2c867ee8ffdf2349ffd298781c939197b56f0e` — Slate declarative JSON-to-LVGL cards over encrypted BLE `0xC2` (`CONFIG_COMPANION_SLATE_WIFI_DIRECT=n`)
+- **Default Watch Build Posture:** Pinned ESP-IDF `v5.5.2` (`30aaf64524299d3bde422ca9a2848090d1bc5d0f`), BLE-only by default, `companion_watch.bin` = `0x87d50` bytes (`556368` B, `47%` free of `0x100000`), bootloader `0x5240` bytes (`36%` free), zero `espressif/esp_audio_codec`.
+- **HOLD Notice:** Physical flashing of Wave 3 candidates onto Waveshare ESP32-S3-Touch-AMOLED-2.06 hardware remains on **HOLD** pending explicit approval from Keith and NVS backup verification. Do not overwrite `keithpod-waveshare_amoled206-factory.bin` until bench sign-off completes.
+
+| UTC Timestamp | Command | Exit Code | Result Summary |
+| --- | --- | --- | --- |
+| `2026-12-30T03:26:29Z` | `sha256sum -c SHA256SUMS && python3 -m json.tool manifest.json >/dev/null && ls -lh keithpod-waveshare_amoled206-factory.bin` | `0` | `keithpod-waveshare_amoled206-factory.bin: OK`; `manifest.json valid JSON`; `1.4M` intact |
+
 ## Windows-Host Verification Checklist (Decision 4)
 
 - [ ] Physical Pixel 10 Pro ADB / ARTEMIS live smoke runs.
 - [ ] Local Windows/ZFS Sovereign Soul (`pdfctx`) verification.
-- [ ] Physical Waveshare ESP32-S3-Touch-AMOLED-2.06 web-flasher / bench checks (do not flash hardware without explicit approval).
+- [ ] Physical Waveshare ESP32-S3-Touch-AMOLED-2.06 web-flasher / bench checks (**HOLD — do not flash hardware without Keith's explicit approval**).
