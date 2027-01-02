@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flash Keithpod</title>
+  <title>Remora flasher</title>
   <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <style>
     :root { color-scheme: dark; }
@@ -19,8 +19,8 @@
   </style>
 </head>
 <body>
-  <h1>Flash Keithpod</h1>
-  <p>Install Keithpod on the <strong>Waveshare ESP32-S3-Touch-AMOLED-2.06</strong> watch. Use <strong>desktop Chrome or Edge</strong> (Web Serial). A USB-C <em>data</em> cable is required.</p>
+  <h1>Flash Remora</h1>
+  <p>Install Remora on the <strong>Waveshare ESP32-S3-Touch-AMOLED-2.06</strong> watch. Use <strong>desktop Chrome or Edge</strong> (Web Serial). A USB-C <em>data</em> cable is required.</p>
 
   <div class="card">
     <ol>
@@ -29,13 +29,14 @@
       <li>If no port appears, hold <kbd>BOOT</kbd>, tap <kbd>PWR</kbd>, release <kbd>BOOT</kbd>, then Connect again.</li>
       <li><strong>Updating</strong> a watch that is already set up: choose <em>not</em> to erase. Nothing else to do.</li>
       <li><strong>New watch:</strong> Wi-Fi is optional now (the phone app uses Bluetooth). Close the Wi-Fi dialog if Chrome shows one. The watch then shows a setup screen with its <strong>device secret</strong>: write it down (or join the <strong>Keithpod-setup</strong> Wi-Fi, open <a href="http://192.168.4.1">http://192.168.4.1</a> and copy it), then hold <kbd>BOOT</kbd> for 2 seconds to skip Wi-Fi.</li>
-      <li>Pair the watch in the <strong>Keithpod Companion</strong> Android app: tap <em>Pair watch</em> and type the 6-digit code the watch shows. To pair a different phone later, double-tap <kbd>BOOT</kbd> on the 5-second boot screen.</li>
+      <li>Pair the watch in the <strong>Remora Companion</strong> (formerly Keithpod Companion) Android app: tap <em>Pair watch</em> and type the 6-digit code the watch shows. To pair a different phone later, double-tap <kbd>BOOT</kbd> on the 5-second boot screen.</li>
     </ol>
     <esp-web-tools-install-button manifest="./manifest.json"></esp-web-tools-install-button>
     <p class="warn">First flash: erasing is fine. Do <strong>not</strong> erase when updating, or the watch forgets the device secret and its paired phone, and clips already on the card or the phone can no longer be decrypted.</p>
   </div>
 
   <p>Firmware <strong>v0.5.0</strong> sends clips to your phone over Bluetooth LE (encrypted end to end with the device secret; the watch deletes a clip only after the phone confirms its checksum) and gets its clock from the phone, so the watch's Wi-Fi stays off. A FAT32 microSD card (32 GB or smaller is simplest) holds clips while the phone is away. The screen turns off after 8 seconds (raise your wrist, touch it, or tap PWR to wake it). Serial logs are at <strong>115200</strong> baud if anything looks wrong.</p>
-  <p>This page is static, costs nothing, and stores no secrets. Firmware source and longer notes live with the keithpod firmware tree (<code>FIRMWARE.md</code>).</p>
+  <p>Remora is a Symbia Labs project, formerly called Keithpod. Firmware v0.5.0 still shows the previous name on the watch and advertises the Bluetooth name <strong>Keithpod</strong>.</p>
+  <p>This page is static, costs nothing, and stores no secrets. Firmware source and longer notes live with the Remora firmware tree (<code>firmware/keithpod/FIRMWARE.md</code>).</p>
 </body>
 </html>
