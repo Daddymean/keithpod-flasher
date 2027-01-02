@@ -7,8 +7,12 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "remora-waveshare_amoled206-factory.bin",
+          "path": "remora-waveshare_amoled206-part1-0x0000.bin",
           "offset": 0
+        },
+        {
+          "path": "remora-waveshare_amoled206-part2-0xE000.bin",
+          "offset": 57344
         }
       ]
     }

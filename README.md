@@ -32,4 +32,12 @@ Rebuild the binary from `firmware/keithpod`:
 pio run -e waveshare_amoled206
 ```
 
-The PlatformIO post-script writes `remora-waveshare_amoled206-factory.bin` and refreshes the version in `manifest.json`. Never commit `include/secrets.h` or any real Wi-Fi password, server URL, or device secret.
+The PlatformIO post-script writes `remora-waveshare_amoled206-factory.bin` and refreshes the version in `manifest.json`. If it rewrites the manifest paths to the merged image, restore the split parts before publishing. Regenerate both parts from the new merged image:
+
+```
+head -c 36864 remora-waveshare_amoled206-factory.bin > remora-waveshare_amoled206-part1-0x0000.bin
+tail -c +57345 remora-waveshare_amoled206-factory.bin > remora-waveshare_amoled206-part2-0xE000.bin
+sha256sum keithpod-waveshare_amoled206-factory.bin remora-waveshare_amoled206-factory.bin remora-waveshare_amoled206-part1-0x0000.bin remora-waveshare_amoled206-part2-0xE000.bin > SHA256SUMS
+```
+
+Never commit `include/secrets.h` or any real Wi-Fi password, server URL, or device secret.
