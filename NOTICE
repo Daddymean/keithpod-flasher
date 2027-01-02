@@ -1,0 +1,19 @@
+keithpod-flasher
+Copyright 2026-2027 Keith Birnbaum
+
+Licensed under the Apache License, Version 2.0.
+
+Third-party notices
+-------------------
+The compiled firmware binary keithpod-waveshare_amoled206-factory.bin includes
+third-party components that retain their own licenses:
+
+- ESP-IDF v4.4.7 (https://github.com/espressif/esp-idf), Apache License 2.0,
+  together with its bundled components such as FreeRTOS, lwIP, Mbed TLS,
+  and newlib.
+- Arduino-ESP32 (https://github.com/espressif/arduino-esp32), GNU Lesser
+  General Public License v2.1.
+  See licenses/Arduino-ESP32-LGPL-2.1.md.
+- NimBLE-Arduino (https://github.com/h2zero/NimBLE-Arduino), Apache License 2.0.
+- LovyanGFX (https://github.com/lovyan03/LovyanGFX), Copyright (c) 2020
+  lovyan03, FreeBSD license, with components under MIT and BSD licenses.
