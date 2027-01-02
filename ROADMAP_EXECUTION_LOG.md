@@ -55,7 +55,7 @@
   - `9aab802770d1429add7d26d3d2c9c735c8364401` — Kconfig-gated `live_peer` WebRTC/Opus (`CONFIG_COMPANION_WEBRTC_LIVE_PEER=n`)
   - `2f2c867ee8ffdf2349ffd298781c939197b56f0e` — Slate declarative JSON-to-LVGL cards over encrypted BLE `0xC2` (`CONFIG_COMPANION_SLATE_WIFI_DIRECT=n`)
 - **Default Watch Build Posture:** Pinned ESP-IDF `v5.5.2` (`30aaf64524299d3bde422ca9a2848090d1bc5d0f`), BLE-only by default, `companion_watch.bin` = `0x87d50` bytes (`556368` B, `47%` free of `0x100000`), bootloader `0x5240` bytes (`36%` free), zero `espressif/esp_audio_codec`.
-- **HOLD Notice:** Physical flashing of Wave 3 candidates onto Waveshare ESP32-S3-Touch-AMOLED-2.06 hardware remains on **HOLD** pending explicit approval from Keith and NVS backup verification. Do not overwrite `keithpod-waveshare_amoled206-factory.bin` until bench sign-off completes.
+- **HOLD cleared:** On Jan 1, 2027, Keith cleared the watch flash hold and asked for the Remora rebrand. Back up NVS before flashing. The previous image `keithpod-waveshare_amoled206-factory.bin` is kept; the Remora image is `remora-waveshare_amoled206-factory.bin`.
 
 | UTC Timestamp | Command | Exit Code | Result Summary |
 | --- | --- | --- | --- |
@@ -65,4 +65,4 @@
 
 - [ ] Physical Pixel 10 Pro ADB / ARTEMIS live smoke runs.
 - [ ] Local Windows/ZFS Sovereign Soul (`pdfctx`) verification.
-- [ ] Physical Waveshare ESP32-S3-Touch-AMOLED-2.06 web-flasher / bench checks (**HOLD — do not flash hardware without Keith's explicit approval**).
+- [ ] Physical Waveshare ESP32-S3-Touch-AMOLED-2.06 web-flasher / bench checks (flash hold cleared by Keith on Jan 1, 2027; back up NVS before flashing).
