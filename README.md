@@ -4,7 +4,7 @@ Static ESP Web Tools page for the Waveshare ESP32-S3-Touch-AMOLED-2.06 watch. MI
 
 The watch project, formerly called Keithpod, is now **Remora**, from Symbia Labs. This repository was `Daddymean/keithpod-flasher`. GitHub redirects the old repository URL.
 
-Served as GitHub Pages. After the repository rename, the page is `https://daddymean.github.io/remora-flasher/`. GitHub redirects the previous address `https://daddymean.github.io/keithpod-flasher/` after a repository rename.
+Served as GitHub Pages at `https://daddymean.github.io/remora-flasher/`. The previous Pages address no longer works.
 
 Firmware v0.5.0 in `remora-waveshare_amoled206-factory.bin` shows Remora on the watch, advertises the Bluetooth name `Remora`, and uses the `Remora-setup` Wi-Fi network. Clips go to the Remora Companion Android app over Bluetooth LE (LE Secure Connections pairing with a 6-digit code on the watch; records stay AES-encrypted with the device secret and are deleted on the watch only after the phone confirms their SHA-256). The phone sets the clock, so Wi-Fi stays off by default. The AMOLED sleeps after 8 s and wakes on wrist raise, touch, or PWR.
 
