@@ -24,19 +24,20 @@
 
   <div class="card">
     <ol>
+      <li><strong>Back up the watch first.</strong> This page cannot read the watch back. On a computer, with the watch connected by USB-C, save the settings partition (NVS, which holds the device secret and pairing):<br><code>python -m esptool --chip esp32s3 read_flash 0x9000 0x5000 remora-nvs-backup.bin</code><br>Keep that 20,480-byte file somewhere safe. Do this before installing.</li>
       <li>Plug the watch in with USB-C.</li>
       <li>Click <strong>Connect</strong>, pick the watch's port, then <strong>Install</strong>.</li>
       <li>If no port appears, hold <kbd>BOOT</kbd>, tap <kbd>PWR</kbd>, release <kbd>BOOT</kbd>, then Connect again.</li>
-      <li><strong>Updating</strong> a watch that is already set up: choose <em>not</em> to erase. Nothing else to do.</li>
-      <li><strong>New watch:</strong> Wi-Fi is optional now (the phone app uses Bluetooth). Close the Wi-Fi dialog if Chrome shows one. The watch then shows a setup screen with its <strong>device secret</strong>: write it down (or join the <strong>Keithpod-setup</strong> Wi-Fi, open <a href="http://192.168.4.1">http://192.168.4.1</a> and copy it), then hold <kbd>BOOT</kbd> for 2 seconds to skip Wi-Fi.</li>
-      <li>Pair the watch in the <strong>Remora Companion</strong> (formerly Keithpod Companion) Android app: tap <em>Pair watch</em> and type the 6-digit code the watch shows. To pair a different phone later, double-tap <kbd>BOOT</kbd> on the 5-second boot screen.</li>
+      <li><strong>Updating</strong> a watch that is already set up: choose <em>not</em> to erase.</li>
+      <li><strong>New watch:</strong> Wi-Fi is optional now (the phone app uses Bluetooth). Close the Wi-Fi dialog if Chrome shows one. The watch then shows a setup screen with its <strong>device secret</strong>: write it down (or join the <strong>Remora-setup</strong> Wi-Fi, open <a href="http://192.168.4.1">http://192.168.4.1</a> and copy it), then hold <kbd>BOOT</kbd> for 2 seconds to skip Wi-Fi.</li>
+      <li>Pair the watch in the <strong>Remora Companion</strong> Android app: tap <em>Pair watch</em> and type the 6-digit code the watch shows. The app finds the watch by its Bluetooth service, so it pairs whether the watch advertises <strong>Remora</strong> or the older name <strong>Keithpod</strong>. To pair a different phone later, double-tap <kbd>BOOT</kbd> on the 5-second boot screen.</li>
     </ol>
     <esp-web-tools-install-button manifest="./manifest.json"></esp-web-tools-install-button>
     <p class="warn">First flash: erasing is fine. Do <strong>not</strong> erase when updating, or the watch forgets the device secret and its paired phone, and clips already on the card or the phone can no longer be decrypted.</p>
   </div>
 
   <p>Firmware <strong>v0.5.0</strong> sends clips to your phone over Bluetooth LE (encrypted end to end with the device secret; the watch deletes a clip only after the phone confirms its checksum) and gets its clock from the phone, so the watch's Wi-Fi stays off. A FAT32 microSD card (32 GB or smaller is simplest) holds clips while the phone is away. The screen turns off after 8 seconds (raise your wrist, touch it, or tap PWR to wake it). Serial logs are at <strong>115200</strong> baud if anything looks wrong.</p>
-  <p>Remora is a Symbia Labs project, formerly called Keithpod. Firmware v0.5.0 still shows the previous name on the watch and advertises the Bluetooth name <strong>Keithpod</strong>.</p>
+  <p>Remora is a Symbia Labs project, formerly called Keithpod. This firmware shows <strong>Remora</strong> on the watch, advertises the Bluetooth name <strong>Remora</strong>, and uses the <strong>Remora-setup</strong> Wi-Fi network.</p>
   <p>This page is static, costs nothing, and stores no secrets. Firmware source and longer notes live with the Remora firmware tree (<code>firmware/keithpod/FIRMWARE.md</code>).</p>
 </body>
 </html>

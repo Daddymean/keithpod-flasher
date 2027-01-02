@@ -7,7 +7,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "keithpod-waveshare_amoled206-factory.bin",
+          "path": "remora-waveshare_amoled206-factory.bin",
           "offset": 0
         }
       ]
